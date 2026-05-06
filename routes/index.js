@@ -1,6 +1,10 @@
-const routes = require('express').Router();
-const jokes = require('../controllers/');
+const express = require('express');
+const router = express.Router();
 
-routes.get('/', jokes.displayJoke);
+router.use('/users', require('./users'));
 
-module.exports = routes;
+router.get('/', (req, res) => {
+    res.send('API is running. Use /users');
+});
+
+module.exports = router;
